@@ -7,42 +7,39 @@ export function Navbar() {
     const { cart } = useContext(CartContext);
 
     return (
-        <>
-            <nav className="navbar navbar-expand-lg bg-body-tertiary">
-                <div className="container-fluid rounded p-1 bg-dark">
-                    <h1 className="navbar-brand text-danger show">Sultan Watch Story</h1>
-                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
-                    
-                    <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li className="nav-item">
-                                <Link to='/' className="nav-link active text-light"> <FaHome />  Home</Link>
-                            </li>
-                            <li className="nav-item">
-                                <Link to='/watches' className="nav-link text-light">Watches</Link>
-                            </li>
-                            <li className="nav-item">
-                                <Link to='/register' className="nav-link text-light">Register</Link>
-                            </li>
-                        </ul>
+        <nav className="navbar navbar-dark bg-dark px-3 py-2">
+            <div className="container-fluid d-flex align-items-center justify-content-between">
+                
+                {/* بخش سمت چپ: برند + لینک‌ها دقیقاً متصل و در امتداد آن */}
+                <div className="d-flex align-items-center gap-4">
+                    <Link to="/" className="navbar-brand text-danger m-0 fw-bold fs-3 show pe-2">
+                        Sultan Watch Story
+                    </Link>
 
-                        <ul className="navbar-nav ms-auto mb-2 mb-lg-0 pe-3">
-                            <li className="nav-item">
-                                <Link to="/cart" className="nav-link text-light position-relative">
-                                    <FaShoppingCart size={23} />
-                                    {cart.length > 0 && (
-                                        <span className="position-absolute top-2 start-100 translate-middle badge rounded-pill bg-danger">
-                                            {cart.length}
-                                        </span>
-                                    )}
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
+                    <Link to='/' className="nav-link text-light d-flex align-items-center gap-1">
+                        <FaHome /> Home
+                    </Link>
+                    <Link to='/watches' className="nav-link text-light">
+                        Watches
+                    </Link>
+                    <Link to='/register' className="nav-link text-light">
+                        Register
+                    </Link>
                 </div>
-            </nav>
-        </>
+
+                {/* بخش سمت راست: فقط آیکون سبد خرید */}
+                <div className="d-flex align-items-center pe-2">
+                    <Link to="/cart" className="nav-link text-light position-relative">
+                        <FaShoppingCart size={22} />
+                        {cart.length > 0 && (
+                            <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {cart.length}
+                            </span>
+                        )}
+                    </Link>
+                </div>
+
+            </div>
+        </nav>
     );
 }
