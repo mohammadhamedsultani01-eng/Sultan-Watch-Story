@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './Weather/weather';
+import App from './Project/App';
 //show for code tailwind
 // import './index.css'
 
