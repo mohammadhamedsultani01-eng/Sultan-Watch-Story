@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './Project/App';
+import App from './Watch_Story/O_F';
 //show for code tailwind
 // import './index.css'
 
